@@ -15,7 +15,7 @@ pip install matplotlib
 
 ## Relancer les tournois
 
-Toutes les commandes se lancent **depuis la racine du dépôt**. Chaque script affiche ses résultats et les enregistre dans `resultats/`. La graine est fixée à 42 par défaut : relancer une commande redonne exactement les mêmes chiffres.
+Toutes les commandes se lancent **depuis le dossier `partie1/`** (`cd partie1`). Chaque script affiche ses résultats et les enregistre dans `resultats/`. La graine est fixée à 42 par défaut : relancer une commande redonne exactement les mêmes chiffres.
 
 | But                                               | Commande                                       | Sortie                                                                   |
 | ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------ |
