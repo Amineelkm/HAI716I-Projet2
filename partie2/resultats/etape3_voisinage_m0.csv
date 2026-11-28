@@ -1,0 +1,7 @@
+config,regle,convergees,tours_moyen,tours_median,tours_max,pct_rouge
+hasard,majorite,20/20,28.6,27.0,49,35 %
+grille torique,majorite,1/20,82.0,82,82,0 %
+grille a bords,majorite,0/20,-,-,-,-
+hasard,majorite-recente,20/20,18.6,16.5,35,25 %
+grille torique,majorite-recente,3/20,123.7,119,179,33 %
+grille a bords,majorite-recente,1/20,862.0,862,862,0 %
