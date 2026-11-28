@@ -1,0 +1,21 @@
+config,regle,convergees,tours_moyen,tours_median,tours_max,pct_rouge
+remise=5,majorite,200/200,23.5,23.0,68,55 %
+remise=10,majorite,200/200,24.8,23.0,63,54 %
+remise=20,majorite,200/200,25.2,25.0,63,52 %
+remise=50,majorite,200/200,26.5,25.0,61,54 %
+remise=jamais,majorite,200/200,26.7,25.0,79,54 %
+remise=5,hcr,200/200,23.5,23.0,68,55 %
+remise=10,hcr,200/200,24.8,23.0,63,54 %
+remise=20,hcr,200/200,25.2,25.0,63,52 %
+remise=50,hcr,200/200,26.5,25.0,61,54 %
+remise=jamais,hcr,200/200,26.7,25.0,79,54 %
+remise=5,gagne-garde,0/200,-,-,-,-
+remise=10,gagne-garde,0/200,-,-,-,-
+remise=20,gagne-garde,0/200,-,-,-,-
+remise=50,gagne-garde,0/200,-,-,-,-
+remise=jamais,gagne-garde,0/200,-,-,-,-
+remise=5,majorite-recente,200/200,22.3,23.0,45,48 %
+remise=10,majorite-recente,200/200,18.2,17.0,38,52 %
+remise=20,majorite-recente,200/200,17.5,16.0,35,53 %
+remise=50,majorite-recente,200/200,17.5,16.0,36,53 %
+remise=jamais,majorite-recente,200/200,17.5,16.0,36,53 %

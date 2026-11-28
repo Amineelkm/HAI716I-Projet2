@@ -1,0 +1,9 @@
+config,regle,convergees,tours_moyen,tours_median,tours_max,pct_rouge
+memoire=10 pour tous,majorite,200/200,23.0,22.0,54,54 %
+memoire mixte 1..20,majorite,200/200,22.3,21.0,53,50 %
+memoire=10 pour tous,hcr,200/200,23.0,22.0,54,54 %
+memoire mixte 1..20,hcr,200/200,22.3,21.0,53,50 %
+memoire=10 pour tous,gagne-garde,0/200,-,-,-,-
+memoire mixte 1..20,gagne-garde,0/200,-,-,-,-
+memoire=10 pour tous,majorite-recente,200/200,16.7,15.0,40,52 %
+memoire mixte 1..20,majorite-recente,200/200,17.6,17.0,37,49 %
