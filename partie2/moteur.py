@@ -49,6 +49,14 @@ def part_rouge(couleurs):
     return sum(1 for c in couleurs if c == ROUGE) / len(couleurs)
 
 
+def taille_de(taille_memoire, i):
+    """Taille de mémoire de l'agent i : None (illimitée), un entier pour tous,
+    ou une liste d'une taille par agent (modification Mémoire)."""
+    if isinstance(taille_memoire, (list, tuple)):
+        return taille_memoire[i]
+    return taille_memoire
+
+
 def jouer_un_tour(couleurs, memoires, regles, rng, tour,
                   gains, apparier, taille_memoire):
     """Joue un tour complet et renvoie les nouvelles couleurs.
@@ -61,17 +69,21 @@ def jouer_un_tour(couleurs, memoires, regles, rng, tour,
         for moi, lui in ((i, j), (j, i)):
             g = gains(moi, couleurs[moi], couleurs[lui])
             memoires[moi].append(Observation(couleurs[moi], couleurs[lui], g))
-            if taille_memoire is not None and len(memoires[moi]) > taille_memoire:
+            k = taille_de(taille_memoire, moi)
+            if k is not None and len(memoires[moi]) > k:
                 memoires[moi].pop(0)  # on oublie l'observation la plus ancienne
     return [regles[i](memoires[i], couleurs[i], rng) for i in range(len(couleurs))]
 
 
 def jouer_partie(regles, graine, n_agents=100, max_tours=1000,
                  taille_memoire=None, gains=gains_plus_moins_un,
-                 apparier=appariement_aleatoire, garder_historique=False):
+                 apparier=appariement_aleatoire, garder_historique=False,
+                 remise_a_zero=None):
     """Joue une partie complète, jusqu'à la convergence ou max_tours.
 
     regles : une règle (la même pour tous) ou une liste d'une règle par agent.
+    taille_memoire : None, un entier, ou une liste d'une taille par agent.
+    remise_a_zero : si k, toutes les mémoires sont effacées après chaque k-ième tour.
     Renvoie un dictionnaire décrit dans CONTRAT.md.
     """
     rng = random.Random(graine)
@@ -90,6 +102,8 @@ def jouer_partie(regles, graine, n_agents=100, max_tours=1000,
         tour += 1
         couleurs = jouer_un_tour(couleurs, memoires, regles, rng, tour,
                                  gains, apparier, taille_memoire)
+        if remise_a_zero and tour % remise_a_zero == 0:
+            memoires = [[] for _ in range(n_agents)]
         if garder_historique:
             historique.append(part_rouge(couleurs))
 
@@ -102,4 +116,5 @@ def jouer_partie(regles, graine, n_agents=100, max_tours=1000,
         "part_rouge_initiale": rouge_initial,
         "part_rouge_finale": part_rouge(couleurs),
         "historique": historique,
+        "couleurs_finales": couleurs,
     }
