@@ -1,4 +1,4 @@
-"""Graphiques du journal d'Amine (étape 3 : Mémoire et Voisinage) - partie d'Amine.
+"""Graphiques du journal d'Amine (étape 1, Mémoire et Voisinage) - partie d'Amine.
 
 Lit les CSV de resultats/ (produits par etape1.py, memoire.py et voisinage.py)
 et enregistre des PNG dans figures/. L'escalier et la grille sont recalculés
@@ -7,6 +7,7 @@ et enregistre des PNG dans figures/. L'escalier et la grille sont recalculés
     python figures_amine.py
 
 À lancer après :
+    python etape1.py --graines 200
     python memoire.py taille
     python voisinage.py comparaison
     python voisinage.py comparaison --memoire 3
@@ -109,6 +110,22 @@ def courbe_par_config(lignes, regles, titre, xlabel, nom_fichier, prefixe):
     enregistrer(fig, nom_fichier)
 
 
+def figure_etape1():
+    """Étape 1 : la part de rouge au départ décide de la couleur gagnante."""
+    lignes = lire_csv("etape1_majorite_m0_pm1.csv")
+    fig, ax = preparer("Étape 1 : la majorité du départ l'emporte (majorité, 200 parties)",
+                       "part de rouge au départ", "tours avant convergence")
+    for couleur_finale, couleur, legende in ((ROUGE, ROUGE_JEU, "le rouge gagne"),
+                                             ("B", BLEU_JEU, "le bleu gagne")):
+        pts = [l for l in lignes if l["couleur_finale"] == couleur_finale]
+        ax.scatter([float(l["part_rouge_initiale"]) for l in pts],
+                   [int(l["tours"]) for l in pts], s=36, color=couleur, alpha=0.75,
+                   edgecolors="white", linewidths=0.8, label=legende)
+    ax.axvline(0.5, color=TEXTE_2, linestyle="--", linewidth=1)
+    ax.legend(frameon=False, loc="upper right")
+    enregistrer(fig, "amine_etape1_depart.png")
+
+
 def figure_escalier(graines=range(200)):
     """Changements de la part de rouge aux tours impairs / pairs, selon la mémoire."""
     tailles = [2, 3, 10, None]
@@ -180,6 +197,7 @@ def figure_grille(graine=0):
 
 
 def main():
+    figure_etape1()
     courbe_par_config(lire_csv("etape3_memoire.csv"),
                       [("majorite", "majorité (= HCR)"), ("majorite-recente", "majorité récente")],
                       "Mémoire : plus courte = plus rapide, sauf la mémoire 1",
