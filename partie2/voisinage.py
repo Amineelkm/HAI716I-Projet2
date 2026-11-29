@@ -73,9 +73,9 @@ def dessiner_grille(couleurs, cote):
     return "\n".join(lignes)
 
 
-# ---------------------------------------------------------------------------
+
 # Expériences
-# ---------------------------------------------------------------------------
+
 
 def exp_comparaison(a):
     """Paires au hasard, grille torique, grille à bords (même mémoire pour tous)."""
