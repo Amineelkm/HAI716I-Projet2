@@ -2,7 +2,15 @@
 
 HAI716I – Projet 2 (partie 2), sujet B : le jeu du tee-shirt, en binôme avec Ethan Baudrand. J'ai codé le moteur, les deux règles du cours, l'étape 1 et les modifications **Mémoire** et **Voisinage**. Ethan a codé les deux nouvelles règles, les mesures et graphiques de l'étape 2, et les modifications **Têtus** et **Gains asymétriques**. J'ai relancé ses scripts moi-même pour ce journal.
 
-**Méthode.** Chaque résultat suit le cycle **données → hypothèse → expérience → nouvelles données** : une observation donne une hypothèse, une expérience la teste, et son résultat ouvre la question suivante. La section 9 résume ces cycles, et la section 11 donne la commande de chaque résultat.
+## Résultats principaux
+
+- **Aucune couleur n'est favorisée :** c'est la majorité du départ qui gagne, par effet boule de neige.
+- **HCR et la majorité simple sont la même règle** quand les gains sont symétriques ; elles ne se séparent qu'avec des gains asymétriques.
+- **Une mémoire courte converge plus vite, mais une mémoire de 1 bloque tout** : il faut un peu d'inertie, pas trop.
+- **Sur une grille, des quartiers se figent** quand la mémoire est longue ; une mémoire courte les débloque.
+- La plupart de mes prédictions ont été infirmées : ce sont ces écarts, une fois expliqués, qui ont lancé les expériences suivantes.
+
+**Méthode.** Chaque résultat suit le cycle **données → hypothèse → expérience → nouvelles données** : une observation donne une hypothèse, une expérience la teste, et son résultat ouvre la question suivante. La section 9 les résume ; la section 11 donne la commande de chaque résultat.
 
 ## 1. Organisation
 
@@ -22,9 +30,7 @@ HAI716I – Projet 2 (partie 2), sujet B : le jeu du tee-shirt, en binôme avec 
 | Tours maximum           | 1000                             | les parties qui convergent finissent en moins de 100 tours                   |
 | Graines                 | 0 à 199 (20 pour le Voisinage)   | le Voisinage est lent (environ 2 s par partie)                               |
 
-**On mesure :** les parties convergées (tous de la même couleur), le nombre de tours, la couleur gagnante, et si elle était majoritaire au départ. Une seule graine par partie : les mêmes commandes redonnent exactement les mêmes chiffres (vérifié sur deux machines).
-
-**Le moteur a évolué une fois.** Pour l'étape 3, j'ai seulement ajouté des options (taille de mémoire par agent, effacement de la mémoire, couleurs finales), pour ne pas casser l'étape 1 ni le code d'Ethan. Le Voisinage est dans `voisinage.py` et se branche sur le moteur grâce au contrat.
+**On mesure :** les parties convergées, le nombre de tours, la couleur gagnante, et si elle était majoritaire au départ. Les graines sont fixées : les mêmes commandes redonnent les mêmes chiffres (vérifié sur deux machines). Pour l'étape 3, j'ai seulement ajouté des options au moteur, pour ne pas casser l'étape 1 ni le code d'Ethan.
 
 ## 3. Étape 1 : le jeu de base
 
@@ -75,7 +81,7 @@ Ethan a ajouté deux règles absentes du cours (détails dans son journal) :
 
 ![Étape 2 : tours avant convergence](../figures/etape2_histogrammes_m0_pm1.png)
 
-La majorité récente est la plus rapide, car elle suit la majorité du moment. Gagné-garde ne converge jamais : dans une paire rouge-bleu, les deux perdent et changent, donc ils **échangent** leurs couleurs, et le nombre de rouges ne bouge jamais.
+Gagné-garde ne converge jamais : une paire rouge-bleu perd, les deux changent et **échangent** leurs couleurs, donc le nombre de rouges ne bouge jamais.
 
 ## 5. Étape 3 – Mémoire (ma modification)
 
@@ -93,9 +99,9 @@ La majorité récente est la plus rapide, car elle suit la majorité du moment. 
 
 ![Mémoire : taille, graphique](../figures/amine_memoire_taille.png)
 
-**Prédiction 1 : en partie fausse.** La mémoire 1 est **bloquée** (0 sur 200) : l'agent copie son dernier partenaire, donc une paire rouge-bleu échange ses couleurs, comme gagné-garde. La mémoire 2, au contraire, est parmi les plus rapides (19,3 tours) : avec deux observations différentes, il y a égalité, l'agent garde sa couleur, et ça suffit à casser l'échange. La majorité récente bloque aussi en mémoire 2, car la dernière observation l'emporte toujours : c'est une mémoire de 1 déguisée.
+**Prédiction 1 : juste pour la mémoire 1, et même pire que prévu ; infirmée pour la mémoire 2.** La mémoire 1 est **bloquée** (0 sur 200) : l'agent copie son dernier partenaire, donc une paire rouge-bleu échange ses couleurs, comme gagné-garde. La mémoire 2, au contraire, est parmi les plus rapides (19,3 tours) : avec deux observations différentes, il y a égalité, l'agent garde sa couleur, et ça suffit à casser l'échange. La majorité récente bloque aussi en mémoire 2, car la dernière observation l'emporte toujours : c'est une mémoire de 1 déguisée.
 
-**Prédiction 2 : fausse.** Plus la mémoire est longue, plus c'est lent (18,8 tours en mémoire 5, 23,0 en mémoire 10, 26,7 en illimitée). Une longue mémoire garde les rencontres du début, quand tout était à 50/50, et ça freine. Le meilleur choix est une mémoire courte, mais pas de 1.
+**Prédiction 2 : infirmée, c'est l'inverse.** Plus la mémoire est longue, plus c'est lent (18,8 tours en mémoire 5, 23,0 en mémoire 10, 26,7 en illimitée). Une longue mémoire garde les rencontres du début, quand tout était à 50/50, et ça freine. Le meilleur choix est une mémoire courte, mais pas de 1.
 
 | Expérience                | Majorité (tours moyens) | Majorité récente |
 | ------------------------- | ----------------------- | ---------------- |
@@ -109,11 +115,11 @@ La majorité récente est la plus rapide, car elle suit la majorité du moment. 
 
 ![Tailles mixtes](captures/amine_e3_mixte.png)
 
-**Prédiction 3 : fausse.** Tout converge, et effacer accélère même la majorité. Je pensais que l'agent repartait de zéro, mais on efface la mémoire, pas la couleur : avec une mémoire vide, il garde sa couleur. Effacer revient à oublier le début de la partie, comme une mémoire courte. La majorité récente, elle, ralentit : elle suivait déjà le récent, et effacer lui fait seulement perdre de l'information.
+**Prédiction 3 : infirmée.** Tout converge, et effacer accélère même la majorité. Je pensais que l'agent repartait de zéro, mais on efface la mémoire, pas la couleur : avec une mémoire vide, il garde sa couleur. Effacer revient à oublier le début de la partie, comme une mémoire courte. La majorité récente, elle, ralentit : elle suivait déjà le récent, et effacer lui fait seulement perdre de l'information.
 
-**Prédiction 4 : pas confirmée.** Moins d'un tour d'écart, dans un sens différent selon la règle : c'est du hasard. Les quelques agents à mémoire 1 sont entraînés par les autres. Le blocage de la mémoire 1 est donc **collectif** : il faut que tout le monde copie.
+**Prédiction 4 : aucun effet mesurable.** Moins d'un tour d'écart, dans un sens différent selon la règle : c'est du hasard. Les quelques agents à mémoire 1 sont entraînés par les autres. Le blocage de la mémoire 1 est donc **collectif** : il faut que tout le monde copie.
 
-**Prédiction 5 : fausse (fin du cycle 3).**
+**Prédiction 5 : infirmée, ce qui ferme le cycle 3.**
 
 ![Escalier](captures/amine_e3_escalier.png)
 
@@ -133,9 +139,9 @@ L'escalier n'existe qu'en mémoire illimitée. Avec une mémoire pleine, une obs
 
 ![Voisinage](captures/amine_e3_voisinage.png)
 
-**Prédiction 6 : fausse.** Avec une mémoire illimitée, presque rien ne converge en 1000 tours (1 partie sur 20 en grille torique, 0 sur 20 à bords, contre 20 sur 20 au hasard). Ressembler à ses voisins est justement ce qui bloque : chacun est conforté par son entourage, et la couleur majoritaire ne traverse plus la grille.
+**Prédiction 6 : infirmée, c'est l'inverse.** Avec une mémoire illimitée, presque rien ne converge en 1000 tours (1 partie sur 20 en grille torique, 0 sur 20 à bords, contre 20 sur 20 au hasard). Ressembler à ses voisins est justement ce qui bloque : chacun est conforté par son entourage, et la couleur majoritaire ne traverse plus la grille.
 
-**Prédiction 8 : fausse.** La grille à bords fait encore moins bien. Moins de voisins, c'est moins d'échanges : un coin garde sa couleur.
+**Prédiction 8 : infirmée.** La grille à bords fait encore moins bien. Moins de voisins, c'est moins d'échanges : un coin garde sa couleur.
 
 **Prédiction 7 : confirmée.**
 
@@ -159,7 +165,7 @@ Après 1000 tours, une bande bleue au centre et du rouge sur les côtés. La gri
 
 ![Têtus rouges](../figures/tetus_rouges_5pct.png)
 
-- **Têtus au hasard :** 14 parties sur 200 seulement finissent toutes de la même couleur, mais toutes arrivent à 95 % d'accord (sauf avec gagné-garde). Il faut que les 5 têtus aient la même couleur, ce qui arrive 2 fois sur 32 (12,5 parties attendues sur 200) : c'est cohérent. Sinon, les têtus restent comme de petits îlots.
+- **Têtus au hasard :** seulement 14 parties sur 200 finissent toutes de la même couleur : il faut que les 5 têtus aient tiré la même couleur (2 chances sur 32, soit 12,5 parties attendues). Sinon, ils restent comme de petits îlots.
 - **Têtus rouges :** le rouge gagne 170 fois sur 200 avec la majorité, contre 107 sans têtus. 5 % suffisent à orienter la convention.
 - **Gagné-garde converge enfin, 200 fois sur 200, vers le rouge.** Un agent bleu qui rencontre un têtu rouge perd et passe au rouge, et le têtu ne bouge pas : le nombre de rouges ne peut que monter. Les têtus cassent l'échange qui bloquait cette règle.
 
@@ -219,12 +225,3 @@ Depuis `partie2/`. Graines 0 à 199 (0 à 19 pour le Voisinage), 100 agents, 100
 | Têtus (Ethan)              | `python tetus.py`                                                     | 5 % de têtus, mémoire 10              |
 | Gains asymétriques (Ethan) | `python gains_asymetriques.py`                                        | gains 2 / 1 / −1                      |
 | Mes graphiques             | `python figures_amine.py`                                             | après les commandes ci-dessus         |
-
-## 12. Conclusion
-
-- Aucune couleur n'est favorisée : c'est la majorité du départ, amplifiée par le hasard des rencontres, qui gagne.
-- Avec des gains symétriques, HCR et la majorité sont la même règle ; elles ne se séparent qu'avec des gains asymétriques.
-- Une mémoire courte converge plus vite, mais une mémoire de 1 bloque tout. Il faut un peu d'inertie, mais pas trop.
-- Sur une grille, des quartiers se figent quand la mémoire est longue ; une mémoire courte les débloque, mais reste 4 fois plus lente.
-- Quelques têtus suffisent à imposer leur couleur, et même à débloquer gagné-garde.
-- Sur 8 prédictions, une seule était entièrement juste (les quartiers). Chaque erreur a une explication, et c'est elle qui a lancé le cycle suivant.
